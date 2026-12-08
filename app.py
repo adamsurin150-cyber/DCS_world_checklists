@@ -118,5 +118,72 @@ checklist_data = {
             'OXY MIX-100% - MIX',
             'NAV SYSTEM INITIALIZ - FAST PREP ON',
             'COMM RADIO - ON',
+        ],
+        '2. Start':[
+            'ON BOARD RECORDING - ON',
+            'CANOPY - CLOSE',
+            'EJECTION HANDLE - ARMED',
+            'START-UP MODE SW - START BOTH'
+            'THROTTLES - IDLE',
+            'GND START BUT - PRESS',
+            '(MONITOR START & WAIT RPM STABLE 58-72% )',
+            'GROUND POWER - OFF',
+        ],
+        '3. AFTER START': [
+            'PITCH/AILERON/RUDDER TRIM - CHECK',
+            'AFCS - ON',
+            'ASCS SELF TEST - IN PROGR.',
+            'COC FAIL & NO COC RESERVE LTGs - OFF',
+            'PITOT HEAT - ON',
+            'VOICE WRN SYS TEST - OK',
+            'ADF/RADIO ADF/RSBN AS REQ.',
+            'RHAW(SPO-15LM RWR) - ON',
+            'IFF - ON',
+            'AFCS BIT - COMPLETE',
+             '(DO NOT MOVE FLT CTRLS DURING AFCS PBIT)',
+            'FLAPS/SLATS - CHECK & UP',
+            'ACS & WEAPON CBs - ON',
+            'AEKRAN CALL BUT - PRESS',
+             '(PRESS AEKRAN UNTIL "QUEUE" OFF AND "MEMORY" ON)',
+            'WHEEL CHOCKS - REMOVE',
+        ],
+        '4. TAXI': [
+            'TAXI LGT - AS REQ.',
+            'RPM - 72-75%',
+            'NOSE WHEEL STEERING BUT - AS REQ.',
+             '(FOR SHARP TURNS PRESS THE NOSE WHEEL BUT & HOLD)',
+        ]
+        '5. TAKEOFF':[
+            'FLAPS/SLATS - T.O',
+            'TRIMs - NEUTRAL',
+            'BRAKES TRIGGER - PRESS',
+            'THROTTLE - MAX.',
+             '(CHECK EGT/RPM DIF. < 4%)',
+            'BRAKES TRIGGER - RELEASE',
+                '(FOR A.B. TAKEOFF)',
+            'A.B DENT LOCK/THROTTLE - UNLOCK/A.B.',
+            'STICK - NEUTRAL',
+             '(STICK AFT AT 125-135 KT)',
+            'STICK - AFT',
+             '(PUT THE HORIZON RIGHT ABOVE THE IR SENSOR)',
+                '(PITCH ON HUD 8-10°)',
+        ],
+        '6. AFTER TAKEOFF': [
+             '(RETRACT THE GEAR AT 32...50 FT & SPEED < 220 KT)',
+            'GEAR - UP',
+             '(RETRACT THE FALP AT 350 FT)',
+            'FLAP - UP',
+             '(CLIMB SPEED AT 270 KT)',
+            'ENGINE RPM - 83-85%',
+            'SPEED - 270 KT',
+        ],
+    },
+    
+
+             
+
+            
+        
+
             
 

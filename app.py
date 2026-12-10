@@ -62,8 +62,8 @@ checklist_data = {
             'TACAN/ILS - ON & SET',
             'ALTIMETER - SET',
             'EGI/INS - NAV',
-            'NWS - ON',
-        ]
+            'NWS - ON'
+        ],
         '4. BEFORE TAKE OFF ': [
             'FLAPS - NORMAL',
             'TRIM NEEDLES -CENTERED',
@@ -87,7 +87,7 @@ checklist_data = {
             'LIGHTS - AS REQ.',
             'PITCH - 15°',
               'Climb with 350 KT to 10.000FT',
-            'RADAR - ON & SET',
+            'RADAR - ON & SET'
         ]
     },
     'MIG-29A Fulcrum': {
@@ -117,7 +117,7 @@ checklist_data = {
             'HSI COURSE - AUTO',
             'OXY MIX-100% - MIX',
             'NAV SYSTEM INITIALIZ - FAST PREP ON',
-            'COMM RADIO - ON',
+            'COMM RADIO - ON'
         ],
         '2. Start':[
             'ON BOARD RECORDING - ON',
@@ -127,7 +127,7 @@ checklist_data = {
             'THROTTLES - IDLE',
             'GND START BUT - PRESS',
             '(MONITOR START & WAIT RPM STABLE 58-72% )',
-            'GROUND POWER - OFF',
+            'GROUND POWER - OFF'
         ],
         '3. AFTER START': [
             'PITCH/AILERON/RUDDER TRIM - CHECK',
@@ -145,14 +145,14 @@ checklist_data = {
             'ACS & WEAPON CBs - ON',
             'AEKRAN CALL BUT - PRESS',
              '(PRESS AEKRAN UNTIL "QUEUE" OFF AND "MEMORY" ON)',
-            'WHEEL CHOCKS - REMOVE',
+            'WHEEL CHOCKS - REMOVE'
         ],
         '4. TAXI': [
             'TAXI LGT - AS REQ.',
             'RPM - 72-75%',
             'NOSE WHEEL STEERING BUT - AS REQ.',
-             '(FOR SHARP TURNS PRESS THE NOSE WHEEL BUT & HOLD)',
-        ]
+             '(FOR SHARP TURNS PRESS THE NOSE WHEEL BUT & HOLD)'
+        ],
         '5. TAKEOFF':[
             'FLAPS/SLATS - T.O',
             'TRIMs - NEUTRAL',
@@ -166,7 +166,7 @@ checklist_data = {
              '(STICK AFT AT 125-135 KT)',
             'STICK - AFT',
              '(PUT THE HORIZON RIGHT ABOVE THE IR SENSOR)',
-                '(PITCH ON HUD 8-10°)',
+                '(PITCH ON HUD 8-10°)'
         ],
         '6. AFTER TAKEOFF': [
              '(RETRACT THE GEAR AT 32...50 FT & SPEED < 220 KT)',
@@ -175,11 +175,93 @@ checklist_data = {
             'FLAP - UP',
              '(CLIMB SPEED AT 270 KT)',
             'ENGINE RPM - 83-85%',
-            'SPEED - 270 KT',
+            'SPEED - 270 KT'
         ],
     },
+    'L-39C/ZA ALBATROS':{
+        '1. START':[
+            'WHEEL CHOCKS - PLACE',
+            'BATTERY - BATTERY',
+            'INVERTER I - ON',
+            'INVERTER II - ON',
+            'ENGINE MASTER - ON',
+            'RADIO - ON',
+            'FLT RECORDER - ON',
+            'FUEL QUANTITY - CHECK',
+            'APU (TURBO) - START',
+            'TEST: RKL-41 (NDB) - ON & TUNED',
+            'TEST: RSBN-5S (LDG CHN) - ON & TUNED',
+            'TEST: ZDV-30 (FIELD ALT) - SET',
+            'GC SWITCH (MC pos) - N',
+            'R-832M (COMM CHN) - SET',
+            'ENGINE - START',
+             '(WITHIN 3 TO 6 SEC.)',
+            'THROTTLE - IDLE',
+            'APU (TURBO) - STOP',
+            'GENERATOR MAIN - ON',
+            'GENERATOR EMERG - ON',
+            'WING TANKS (IF FUEL>68%) - ON',
+            'CANOPY - CLOSE',
+            'AIR COND LEVER (ECS) - FWD',
+            'OXYGEN - ON',
+            'PILOT - ON',
+            'FLAP - T.O.',
+            'ELEV TRIM - 2 AFT',
+            'ELEV TRIM (NO STORES) - NEUTRAL',
+            'AILERON TRIM - NEUTRAL',
+            'SPEED BRAKES - IN',
+            'FLT CTRLS - CHECK',
+            'SIGNAL LIGHTS - CHECK',
+            'WHEEL CHOCKS - REMOVE',
+            'LDG/TAXI LIGHTS - ON'
+        ],
+        '2. AFTER TAKEOFF': [
+            'GEAR - UP',
+            'FLAP - UP',
+            'LDG/TAXI LIGHTS - OFF'
+        ]
+    }
+}
+
+#UGH THAT WAS LOOOONG, NOW THE SIDE PANEL
+st.sidebar.header('Settings')
+selected_plane = st.sidebar.selectbox('Select Aircraft:', list(checklists_data.keys()))
+include_tests = st.sidebar.checkbox('Include TEST steps', value = True)
+
+st.sidebar.write('---')
+st.sidebar.write('Fly Safe Aviator!')
+
+#Rendering logic
+st.header(f'{selected_plane} Checklist')
+all_checked = True
+
+plane_checklist = checklist_data[selected_plane]
+
+for phase_name, items in plane_checklist.items():
+    st.subheader(phase_name)
+
+    for item in items:
+        if not include_tests and item.startswitch('TEST:'):
+            continue
+
+        display_text = item.replace('TEST: ', '')
+
+        is_checked = st.checkbox(display_text, key=f'{selected_plane}_{phase_name}_{item}')
+        if not is_checked:
+            all_checked = False
+
+#final status
+st.write('---')
+if all_checked:
+    st.success('All Checks Complete. Cleared For Takeoff!')
+    st.balloons()
+else:
+    st.info('Checklist Incomplete. you will probably fly but i would recheck the importatnt switches')
     
 
+
+        
+    
              
 
             

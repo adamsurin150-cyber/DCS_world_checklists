@@ -12,7 +12,7 @@ checklist_data = {
             'MAIN PWR - BAT',
             'FLCS PWR TEST SW - TEST/OFF',
             'MAIN PWR - MAIN PWR',
-            'EPU GEN/LGST - OFF',
+            'EPU GEN/LGTS - OFF',
             'CANOPY - CLOSE/LOCK',
             'PARKING BRAKE - SET'
 
@@ -47,7 +47,7 @@ checklist_data = {
             'TEST: FUEL QTY - TEST/NORM',
             'TEST:DIGITAL BACKUP SW - BACKUP/OFF',
             'TEST: TRIM/AP DISC - DISC',
-            'TEST: TRIM HAT SW - TEST/NO MOTION'  
+            'TEST: TRIM HAT SW - TEST/NO MOTION',  
             'TEST: TRIM/AP DISC - NORM',
             'TEST: TRIM HAT SW - TEST/MOTION',
             'TEST: MPO - TEST',
@@ -66,7 +66,7 @@ checklist_data = {
         ],
         '4. BEFORE TAKE OFF ': [
             'FLAPS - NORMAL',
-            'TRIM NEEDLES -CENTERED',
+            'TRIM NEEDLES - CENTERED',
             'ENGINE CTRL - PRI',
             'SPEEDBRAKE - CLOSED',
             'FUEL PANEL - NORMAL',
@@ -77,9 +77,9 @@ checklist_data = {
             'THROTTLE - 90%',
             'BRAKES - RELEASE',
             'THROTTLE - MIL. OR A.B.',
-                   'AT 70 KNOTS ↓'
+                   'AT 70 KNOTS ↓',
             'NWS - OFF',
-              'AT VR-10KT(MILITARY PWR) OR VR-15KT(A.B. PWR)↓'            
+              'AT VR-10KT(MILITARY PWR) OR VR-15KT(A.B. PWR)↓',            
             'PITCH - 8° TO 12°'
         ],
         '5. After Takeoff': [
@@ -103,13 +103,13 @@ checklist_data = {
             '(BLW. PRESS BOTH BUTTONS FOR 10-15 SEC.)',
             'MAG HGD SLAVE+COMP ZERO BUT - PRESS',
             'NAV. MODE OPER/PREPARE - OPER',
-            'TEST: LAMP TEST - PRESFORM',
+            'TEST: LAMP TEST - PERFORM',
             'MASTER CAUTION - PRESS',
             'RADIO ALTIMETER - BUG 200/TST',
             'TEST: AEKRAN TEST - PERFORM',
             '(OBSERVE THE AEKRAN TEST INITIATE)',
             'FUEL QTY - CHECK',
-            '(BLW CHECK "WP-AD" AND "BEACONS #1 LAMPS ON)',
+            '(BLW CHECK "WP-AD" AND "BEACONS #1" LAMPS ON)',
             'NAV SYSTEM - ACTIVATED',
             'GYROs MAIN/STBY - CHECK',
             'GYRO - MAIN',
@@ -123,7 +123,7 @@ checklist_data = {
             'ON BOARD RECORDING - ON',
             'CANOPY - CLOSE',
             'EJECTION HANDLE - ARMED',
-            'START-UP MODE SW - START BOTH'
+            'START-UP MODE SW - START BOTH',
             'THROTTLES - IDLE',
             'GND START BUT - PRESS',
             '(MONITOR START & WAIT RPM STABLE 58-72% )',
@@ -161,7 +161,7 @@ checklist_data = {
              '(CHECK EGT/RPM DIF. < 4%)',
             'BRAKES TRIGGER - RELEASE',
                 '(FOR A.B. TAKEOFF)',
-            'A.B DENT LOCK/THROTTLE - UNLOCK/A.B.',
+            'A.B. DENT LOCK/THROTTLE - UNLOCK/A.B.',
             'STICK - NEUTRAL',
              '(STICK AFT AT 125-135 KT)',
             'STICK - AFT',
@@ -171,7 +171,7 @@ checklist_data = {
         '6. AFTER TAKEOFF': [
              '(RETRACT THE GEAR AT 32...50 FT & SPEED < 220 KT)',
             'GEAR - UP',
-             '(RETRACT THE FALP AT 350 FT)',
+             '(RETRACT THE FLAP AT 350 FT)',
             'FLAP - UP',
              '(CLIMB SPEED AT 270 KT)',
             'ENGINE RPM - 83-85%',
@@ -204,7 +204,7 @@ checklist_data = {
             'CANOPY - CLOSE',
             'AIR COND LEVER (ECS) - FWD',
             'OXYGEN - ON',
-            'PILOT - ON',
+            'PITOT - ON',
             'FLAP - T.O.',
             'ELEV TRIM - 2 AFT',
             'ELEV TRIM (NO STORES) - NEUTRAL',
@@ -225,7 +225,9 @@ checklist_data = {
 
 #UGH THAT WAS LOOOONG, NOW THE SIDE PANEL
 st.sidebar.header('Settings')
-selected_plane = st.sidebar.selectbox('Select Aircraft:', list(checklists_data.keys()))
+selected_plane = st.sidebar.selectbox('Select Aircraft:', list(checklist_data.keys()))
+if selected_plane == 'F-16C VIPER':
+    img_url = 'https://imgs.search.brave.com/jHpqrI2cgfp7pZXzdXjS3QgRAgiTIPtBL7n443g5CTo/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9maWxl/cy5kaWdpdGFsY29t/YmF0c2ltdWxhdG9y/LmNvbS91cGxvYWQv/dXNlcmZpbGVzLzJi/My9vdWM1ZjB0OWpi/OGhra3hiZ20yMGs1/d25odnpjMTQ3ci9T/Y3JlZW5fMjYxMDEw/XzA4MzEzNS5qcGc'
 include_tests = st.sidebar.checkbox('Include TEST steps', value = True)
 
 st.sidebar.write('---')
@@ -241,14 +243,18 @@ for phase_name, items in plane_checklist.items():
     st.subheader(phase_name)
 
     for item in items:
-        if not include_tests and item.startswitch('TEST:'):
+        if not include_tests and item.startswith('TEST:'):
             continue
+        if item.startswith(('(', 'AT')):
+            st.caption(item)
 
-        display_text = item.replace('TEST: ', '')
+        else:
 
-        is_checked = st.checkbox(display_text, key=f'{selected_plane}_{phase_name}_{item}')
-        if not is_checked:
-            all_checked = False
+            display_text = item.replace('TEST: ', '')
+
+            is_checked = st.checkbox(display_text, key=f'{selected_plane}_{phase_name}_{item}')
+            if not is_checked:
+                all_checked = False
 
 #final status
 st.write('---')

@@ -1,7 +1,10 @@
 import streamlit as st
+if 'reset_counter' not in st.session_state:
+    st.session_state.reset_counter = 0
+
 
 #setting up the site
-st.set_page_config(page_title = 'DCS world Checklists')
+st.set_page_config(page_title = 'DCS world Checklist')
 st.title('DCS Interactive Checklists')
 st.write('Select your aircraft and folow the procedures to complete your checklist.')
 
@@ -221,21 +224,33 @@ checklist_data = {
             'LDG/TAXI LIGHTS - OFF'
         ]
     }
+} 
+aircraft_images = {
+    'F-16C Viper':
+    'https://imgs.search.brave.com/jHpqrI2cgfp7pZXzdXjS3QgRAgiTIPtBL7n443g5CTo/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9maWxl/cy5kaWdpdGFsY29t/YmF0c2ltdWxhdG9y/LmNvbS91cGxvYWQv/dXNlcmZpbGVzLzJi/My9vdWM1ZjB0OWpi/OGhra3hiZ20yMGs1/d25odnpjMTQ3ci9T/Y3JlZW5fMjYxMDEw/XzA4MzEzNS5qcGc',
+    'MIG-29A Fulcrum':
+    'https://imgs.search.brave.com/JQkp85804mVaWzO8Ob2xWrnmErHOd8EcXYWfUNpkxv0/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9zaGFy/ZWQuZmFzdGx5LnN0/ZWFtc3RhdGljLmNv/bS9zdG9yZV9pdGVt/X2Fzc2V0cy9zdGVh/bS9hcHBzLzMxNjQ4/NzAvYzUxOTRlNGYy/NjU0OTYwODRhYTdi/MmIzMjI3MGViYTQx/YWFjZjZhMy9zc19j/NTE5NGU0ZjI2NTQ5/NjA4NGFhN2IyYjMy/MjcwZWJhNDFhYWNm/NmEzLjE5MjB4MTA4/MC5qcGc_dD0xNzU4/MjcyNTEw',
+    'L-39C/ZA ALBATROS':
+    'https://imgs.search.brave.com/urkGdh2Y9SNwPJogMFyeys1_DGfPvpzXM_xfQyYm5KQ/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9pbWFn/ZXMuZzJhLmNvbS80/NzB4Mjc2LzF4MXgw/L2Rjcy1sLTM5LWFs/YmF0cm9zLWtleS1n/bG9iYWwtaTEwMDAw/MDExMTY1MDAxLzU5/MGVjNDhlYWU2NTNh/ZTBmYTJkZDg0Nw'
 }
+
+
 
 #UGH THAT WAS LOOOONG, NOW THE SIDE PANEL
 st.sidebar.header('Settings')
+if st.sidebar.button('Reset Checklist'):
+    st.session_state.reset_counter += 1
+    st.rerun()
 selected_plane = st.sidebar.selectbox('Select Aircraft:', list(checklist_data.keys()))
-if selected_plane == 'F-16C VIPER':
-    img_url = 'https://imgs.search.brave.com/jHpqrI2cgfp7pZXzdXjS3QgRAgiTIPtBL7n443g5CTo/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9maWxl/cy5kaWdpdGFsY29t/YmF0c2ltdWxhdG9y/LmNvbS91cGxvYWQv/dXNlcmZpbGVzLzJi/My9vdWM1ZjB0OWpi/OGhra3hiZ20yMGs1/d25odnpjMTQ3ci9T/Y3JlZW5fMjYxMDEw/XzA4MzEzNS5qcGc'
 include_tests = st.sidebar.checkbox('Include TEST steps', value = True)
+
 
 st.sidebar.write('---')
 st.sidebar.write('Fly Safe Aviator!')
 
 #Rendering logic
 st.header(f'{selected_plane} Checklist')
-all_checked = True
+st.image(aircraft_images[selected_plane], width='stretch')
 
 plane_checklist = checklist_data[selected_plane]
 
@@ -252,7 +267,7 @@ for phase_name, items in plane_checklist.items():
 
             display_text = item.replace('TEST: ', '')
 
-            is_checked = st.checkbox(display_text, key=f'{selected_plane}_{phase_name}_{item}')
+            is_checked = st.checkbox(display_text, key=f'{selected_plane}_{phase_name}_{item}_{st.session_state.reset_counter}')
             if not is_checked:
                 all_checked = False
 
@@ -263,15 +278,3 @@ if all_checked:
     st.balloons()
 else:
     st.info('Checklist Incomplete. you will probably fly but i would recheck the importatnt switches')
-    
-
-
-        
-    
-             
-
-            
-        
-
-            
-

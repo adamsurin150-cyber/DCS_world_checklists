@@ -4,8 +4,7 @@ if 'reset_counter' not in st.session_state:
     st.session_state.reset_counter = 0
 
 
-#setting up the site
-st.set_page_config(page_title = 'DCS world Checklist')
+#setting up the sitest.set_page_config(page_title = 'DCS world Checklist')
 st.title('DCS Interactive Checklists')
 st.write('Select your aircraft and folow the procedures to complete your checklist.')
 
@@ -280,7 +279,7 @@ st.sidebar.write('Fly Safe Aviator!')
 
 #Rendering logic
 st.header(f'{selected_plane} Checklist')
-st.image(aircraft_images[selected_plane], width='stretch')
+st.image(aircraft_images[selected_plane], use_column_width=True)
 
 progress_text = 'Operation in progress. Please complete all steps'
 my_bar = st.progress(0, text=progress_text)

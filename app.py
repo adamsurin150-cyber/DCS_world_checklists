@@ -253,16 +253,27 @@ if 'timer_running' not in st.session_state:
     st.session_state.timer_running = False
 if 'start_time' not in st.session_state:
     st.session_state.start_time = 0.0
+if 'elapsed_time' not in st.session_state:
+    st.session_state.elapsed_time = 0.0
 
 col1, col2 = st.sidebar.columns(2)
 if col1.button('Start'):
     st.session_state.start_time = time.time()
     st.session_state.timer_running = True
-
+    st.session_state.elapsed_time = 0.0
 if col2.button('Stop'):
+    st.session_state.elapsed_time = time.time() - st.session_state.start_time
     st.session_state.timer_running = False
 
-if st
+if st.session_state.timer_running:
+    elapsed = time.time() - st.session_state.start_time
+    st.sidebar.write(f'Time: **{elapsed:.1f}** seconds')
+
+    time.sleep(0.1)
+    st.rerun()
+else:
+    st.sidebar.write(f'Time: **{st.session_state.elapsed_time:.1f}** seconds')
+
 
 st.sidebar.write('---')
 st.sidebar.write('Fly Safe Aviator!')

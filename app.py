@@ -1,4 +1,5 @@
 import streamlit as st
+import time
 if 'reset_counter' not in st.session_state:
     st.session_state.reset_counter = 0
 
@@ -246,13 +247,38 @@ include_tests = st.sidebar.checkbox('Include TEST steps', value = True)
 
 
 st.sidebar.write('---')
+st.sidebar.subheader('Cold Start Timer')
+
+if 'timer_running' not in st.session_state:
+    st.session_state.timer_running = False
+if 'start_time' not in st.session_state:
+    st.session_state.start_time = 0.0
+
+col1, col2 = st.sidebar.columns(2)
+if col1.button('Start'):
+    st.session_state.start_time = time.time()
+    st.session_state.timer_running = True
+
+if col2.button('Stop'):
+    st.session_state.timer_running = False
+
+if st
+
+st.sidebar.write('---')
 st.sidebar.write('Fly Safe Aviator!')
 
 #Rendering logic
 st.header(f'{selected_plane} Checklist')
 st.image(aircraft_images[selected_plane], width='stretch')
 
+progress_text = 'Operation in progress. Please complete all steps'
+my_bar = st.progress(0, text=progress_text)
+
 plane_checklist = checklist_data[selected_plane]
+
+all_checked = True
+total_items = 0
+checked_items = 0
 
 for phase_name, items in plane_checklist.items():
     st.subheader(phase_name)
@@ -268,8 +294,21 @@ for phase_name, items in plane_checklist.items():
             display_text = item.replace('TEST: ', '')
 
             is_checked = st.checkbox(display_text, key=f'{selected_plane}_{phase_name}_{item}_{st.session_state.reset_counter}')
-            if not is_checked:
+
+
+               
+            total_items +=1
+            if is_checked:
+                checked_items += 1
+            else: 
                 all_checked = False
+
+            if total_items > 0:
+                progress = checked_items / total_items
+                my_bar.progress(progress, text=f'Checklist completion: {progress*100:.0f}%')
+
+
+
 
 #final status
 st.write('---')

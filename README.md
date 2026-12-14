@@ -32,5 +32,8 @@ It also includes a timer for timing startup procedures a reset, and a stop butto
 # Run Locally
 py -m streamlit run app.py
 
+# 'Bugs'
+The web takes a bit long to load.
+
 # Licence
 This project is licensed under the MIT License - see the LICENSE file for details

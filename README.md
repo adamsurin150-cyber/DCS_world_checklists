@@ -9,13 +9,13 @@ So i build this project as an interactive digital kneeboard that runs directy in
 The app suports three aircraft: F-16C Viper, Mig-29A Fulcrum and L-39C/ZA Albatros.
 Each one has detailed checklists split into phases. 
 Users can check off completed steps, toggle optional Tests procedures (only some, some are important) on or off, see small captions for notes/condition and track completion with a progress bar. 
-It also includes a timer for timing startup procedures and a reset button. Ane one more: Changing images showing the aircraft you choose.
+It also includes a timer for timing startup procedures a reset and a stop button. Ane one more: Changing images showing the aircraft you choose.
 
 # Screenshot
 <img width="1918" height="915" alt="Snímka obrazovky 2026-12-14 155842" src="https://github.com/user-attachments/assets/001dd0fa-ed81-4b79-86c4-56103ad9a58a" />
 
 # Live Demo
---> https://dcs-checklists.pages.dev/ 
+--> https://f698e3a4.dcs-checklists.pages.dev/
 
 # Dependencies
 - Python 3.8 or higher (for running localy with streamlit)

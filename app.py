@@ -253,14 +253,24 @@ if 'start_time' not in st.session_state:
     st.session_state.start_time = 0.0
 if 'timer_running' not in st.session_state:
     st.session_state.timer_running = False
-
+if 'elapsed_time' not in st.session_state:
+    st.session_state.elapsed_time = 0.0
 if 'timer_nonce' not in st.session_state:
     st.session_state.timer_nonce = 0
 
 if st.sidebar.button('Start / Reset Timer'):
     st.session_state.start_time = time.time()
     st.session_state.timer_running = True
+    st.session_state.elapsed_time = 0.0
     st.session_state.timer_nonce += 1
+
+if st.sidebar.button('Stop timer'):
+    if st.session_state.timer_running:
+        st.session_state.elapsed_time = time.time() - st.session_state.start_time
+        st.session_state.timer_running = False
+        st.session_state.timer_nonce += 1
+        st.rerun()
+
 if st.session_state.timer_running:
     elapsed = time.time() - st.session_state.start_time
 
@@ -281,7 +291,15 @@ document.getElementById('timer').innerText = diff.toFixed(1);
         components.html(timer_html, height=40)
 
 else:
-    st.sidebar.write('Time: 0.0 seconds')
+    stop_html = f'''
+    <div style='font-family: sans-serif; font-size: 16px; color: #000000;'> 
+    Time: <span style='font-weight: bold; color: #ff0000;'>{st.session_state.elapsed_time:.1f}</span> seconds
+    </div>
+    '''
+    with st.sidebar:
+        components.html(stop_html, height = 40)
+    
+
 
 
 st.sidebar.write('---')

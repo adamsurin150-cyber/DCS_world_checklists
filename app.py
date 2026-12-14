@@ -4,7 +4,8 @@ if 'reset_counter' not in st.session_state:
     st.session_state.reset_counter = 0
 
 
-#setting up the sitest.set_page_config(page_title = 'DCS world Checklist')
+#setting up the site
+st.set_page_config(page_title = 'DCS world Checklist')
 st.title('DCS Interactive Checklists')
 st.write('Select your aircraft and folow the procedures to complete your checklist.')
 
@@ -244,34 +245,43 @@ if st.sidebar.button('Reset Checklist'):
 selected_plane = st.sidebar.selectbox('Select Aircraft:', list(checklist_data.keys()))
 include_tests = st.sidebar.checkbox('Include TEST steps', value = True)
 
-
+import streamlit.components.v1 as components
 st.sidebar.write('---')
 st.sidebar.subheader('Cold Start Timer')
 
-if 'timer_running' not in st.session_state:
-    st.session_state.timer_running = False
 if 'start_time' not in st.session_state:
     st.session_state.start_time = 0.0
-if 'elapsed_time' not in st.session_state:
-    st.session_state.elapsed_time = 0.0
-
-col1, col2 = st.sidebar.columns(2)
-if col1.button('Start'):
-    st.session_state.start_time = time.time()
-    st.session_state.timer_running = True
-    st.session_state.elapsed_time = 0.0
-if col2.button('Stop'):
-    st.session_state.elapsed_time = time.time() - st.session_state.start_time
+if 'timer_running' not in st.session_state:
     st.session_state.timer_running = False
 
+if 'timer_nonce' not in st.session_state:
+    st.session_state.timer_nonce = 0
+
+if st.sidebar.button('Start / Reset Timer'):
+    st.session_state.start_time = time.time()
+    st.session_state.timer_running = True
+    st.session_state.timer_nonce += 1
 if st.session_state.timer_running:
     elapsed = time.time() - st.session_state.start_time
-    st.sidebar.write(f'Time: **{elapsed:.1f}** seconds')
 
-    time.sleep(0.1)
-    st.rerun()
+    timer_html = f'''<div style='font-family: sans-serif; font-size: 16px; color: #000000;'>
+      Time: <span id='timer' style='font-weight: bold; color: #ff0000;'>{elapsed:.1f}</span> seconds
+      </div>
+      <script>
+      var startTime = Date.now() - {elapsed * 1000};
+      setInterval(function() {{ var now = Date.now();
+      var diff = (now - startTime) / 1000;
+document.getElementById('timer').innerText = diff.toFixed(1);
+      }}, 100);
+    </script>
+    <!-- nonce:
+    {st.session_state.timer_nonce}-->
+    '''
+    with st.sidebar:
+        components.html(timer_html, height=40)
+
 else:
-    st.sidebar.write(f'Time: **{st.session_state.elapsed_time:.1f}** seconds')
+    st.sidebar.write('Time: 0.0 seconds')
 
 
 st.sidebar.write('---')

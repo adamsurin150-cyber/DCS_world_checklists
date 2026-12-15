@@ -307,7 +307,7 @@ st.sidebar.write('Fly Safe Aviator!')
 
 #Rendering logic
 st.header(f'{selected_plane} Checklist')
-st.image(aircraft_images[selected_plane], use_column_width=True)
+st.image(aircraft_images[selected_plane], width=700)
 
 progress_text = 'Operation in progress. Please complete all steps'
 my_bar = st.progress(0, text=progress_text)

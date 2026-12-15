@@ -17,6 +17,12 @@ It also includes a timer for timing startup procedures a reset, and a stop butto
 # Live Demo
 --> https://f698e3a4.dcs-checklists.pages.dev/
 
+# How to run
+Option 1:
+1. Go to the Releases section of this repository.
+2. Download 'run_app.exe'.
+3. Run it.
+
 # Dependencies
 - Python 3.8 or higher (for running locally with streamlit)
 - Streamlit ('pip install streamlit')
@@ -34,6 +40,7 @@ py -m streamlit run app.py
 
 # 'Bugs'
 The web takes a bit long to load.
+The demo probably doesnt work.
 
 # Licence
 This project is licensed under the MIT License - see the LICENSE file for details

@@ -4,7 +4,7 @@ An interactive web app for DCS (Digital Combat Sim.) that helps pilots follow pr
 
 # Description
 In DCS, following startup procedures is quite important (when you dont remember them), i find reading pdf kneeboards slow and easy to lose track of.
-So i build this project as an interactive digital kneeboard that runs directly in the browser.
+So i build this project as an interactive digital kneeboard.
 
 The app supports three aircraft: F-16C Viper, Mig-29A Fulcrum and L-39C/ZA Albatros.
 Each one has detailed checklists split into phases. 

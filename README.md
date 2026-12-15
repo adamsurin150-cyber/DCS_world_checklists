@@ -16,7 +16,7 @@ It also includes a timer for timing startup procedures a reset, and a stop butto
 
 # Live Demo
 --> https://f698e3a4.dcs-checklists.pages.dev/
-# PROBABLY WON'T WORK, BUT I DECIDED TO LEAVE IT HERE.
+# THE DEMO PROBABLY WON'T WORK, BUT I DECIDED TO LEAVE IT HERE.
 
 # How to run
 Option 1:
